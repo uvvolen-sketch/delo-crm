@@ -644,6 +644,8 @@ a {
 }
 
 .period-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   height: 38px;
   padding: 0 34px 0 34px;
@@ -664,6 +666,7 @@ a {
 
 /* Cards */
 .card {
+  min-width: 0;
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -792,7 +795,7 @@ a {
 /* Dashboard Mid Grid */
 .dashboard-mid-grid {
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
   gap: 16px;
   margin-bottom: 16px;
 }
