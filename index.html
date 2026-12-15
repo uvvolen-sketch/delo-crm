@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дело. — Мини-CRM и учёт финансов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('delo_crm_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile overlay -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Боковая навигация">
+      <div class="sidebar-top">
+        <a href="#dashboard" class="brand" data-route="dashboard">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="11" width="3.2" height="6" rx="1.2" fill="currentColor" />
+              <rect x="8.4" y="7" width="3.2" height="10" rx="1.2" fill="currentColor" />
+              <rect x="13.8" y="3" width="3.2" height="14" rx="1.2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Дело.</span>
+            <span class="brand-sub">CRM и финансы</span>
+          </span>
+        </a>
+
+        <div class="nav-group">
+          <div class="nav-label">РАЗДЕЛЫ</div>
+          <nav class="nav-list" id="mainNav">
+            <button type="button" class="nav-item active" data-section="dashboard">
+              <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>Дашборд</span>
+            </button>
+            <button type="button" class="nav-item" data-section="clients">
+              <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Клиенты</span>
+            </button>
+            <button type="button" class="nav-item" data-section="finance">
+              <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+              </svg>
+              <span>Финансы</span>
+            </button>
+            <button type="button" class="nav-item" data-section="employees">
+              <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2.5" />
+                <circle cx="8" cy="12" r="2" />
+                <path d="M14 10h4" />
+                <path d="M14 14h4" />
+                <path d="M6 16.5c.6-1 1.4-1.5 2-1.5s1.4.5 2 1.5" />
+              </svg>
+              <span>Сотрудники</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="theme-row">
+          <label class="theme-label" for="themeToggle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span>Тёмная тема</span>
+          </label>
+          <button
+            type="button"
+            role="switch"
+            id="themeToggle"
+            class="switch"
+            aria-checked="false"
+            aria-label="Переключить тёмную тему"
+          >
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <button type="button" class="btn btn-outline btn-full" id="resetDemoBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Сбросить демо</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <h1 class="topbar-title" id="topbarTitle">Дашборд</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="global-search-wrap" id="globalSearchWrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              id="globalSearchInput"
+              class="global-search-input"
+              placeholder="Поиск по системе"
+              autocomplete="off"
+              aria-label="Поиск по системе"
+            />
+            <kbd class="search-kbd">⌘ K</kbd>
+            <div class="search-dropdown hidden" id="globalSearchDropdown" role="listbox"></div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="globalAddTxBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Добавить операцию</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main View Content -->
+      <main class="main-content">
+        <!-- SECTION: DASHBOARD -->
+        <section class="page-section active" id="section-dashboard" aria-label="Дашборд">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Обзор бизнеса</h2>
+              <p class="page-subtitle">Финансы, клиенты и сделки в одном месте.</p>
+            </div>
+            <div class="period-select-wrap">
+              <svg class="period-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <select id="dashboardPeriodSelect" class="period-select" aria-label="Период дашборда">
+                <option value="month">Текущий месяц</option>
+                <option value="3m">Последние 3 месяца</option>
+                <option value="6m">Последние 6 месяцев</option>
+                <option value="all">За всё время</option>
+              </select>
+              <svg class="period-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid" id="dashboardKpiGrid">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Выручка</span>
+                <span class="kpi-icon kpi-icon--indigo" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 7 7 17" />
+                    <path d="M17 17H7V7" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-bottom">
+                <span class="kpi-value" id="kpiRevenue">0 сум</span>
+                <span class="kpi-delta positive" id="kpiRevenueDelta">—</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Расходы</span>
+                <span class="kpi-icon kpi-icon--rose" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-bottom">
+                <span class="kpi-value" id="kpiExpense">0 сум</span>
+                <span class="kpi-delta positive" id="kpiExpenseDelta">—</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Чистая прибыль</span>
+                <span class="kpi-icon kpi-icon--green" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                    <polyline points="16 7 22 7 22 13" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-bottom">
+                <span class="kpi-value" id="kpiProfit">0 сум</span>
+                <span class="kpi-delta positive" id="kpiProfitDelta">—</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Активные клиенты</span>
+                <span class="kpi-icon kpi-icon--sky" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-bottom">
+                <span class="kpi-value" id="kpiClients">0</span>
+                <span class="kpi-delta positive" id="kpiClientsDelta">—</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Chart + Recent Operations -->
+          <div class="dashboard-mid-grid">
+            <article class="card chart-card">
+              <div class="card-header chart-card-header">
+                <div>
+                  <h3 class="card-title">Динамика финансов</h3>
+                  <p class="card-subtitle">Доходы и расходы по месяцам, млн сум</p>
+                </div>
+                <div class="chart-controls">
+                  <div class="chart-legend" aria-hidden="true">
+                    <span class="legend-item"><span class="legend-dot legend-dot--income"></span>Доходы</span>
+                    <span class="legend-item"><span class="legend-dot legend-dot--expense"></span>Расходы</span>
+                  </div>
+                  <div class="segmented" id="chartRangeTabs" role="tablist" aria-label="Период графика">
+                    <button type="button" class="seg-btn" data-months="3" role="tab" aria-selected="false">3 мес</button>
+                    <button type="button" class="seg-btn active" data-months="6" role="tab" aria-selected="true">6 мес</button>
+                    <button type="button" class="seg-btn" data-months="12" role="tab" aria-selected="false">12 мес</button>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="financeBarChart"></canvas>
+              </div>
+            </article>
+
+            <article class="card recent-ops-card">
+              <div class="card-header">
+                <h3 class="card-title">Последние операции</h3>
+                <button type="button" class="link-btn" data-go="finance">
+                  Все операции <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <div class="recent-ops-list" id="dashboardRecentOps"></div>
+            </article>
+          </div>
+
+          <!-- Active Deals Table -->
+          <article class="card table-card">
+            <div class="card-header table-card-header">
+              <div class="title-with-count">
+                <h3 class="card-title">Активные сделки</h3>
+                <span class="count-pill" id="dashboardDealsCount">0</span>
+              </div>
+              <button type="button" class="link-btn" data-go="clients">
+                Все сделки <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Клиент</th>
+                    <th>Контакт</th>
+                    <th>Статус</th>
+                    <th class="text-right">Сумма</th>
+                    <th>Ответственный</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardDealsBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION: CLIENTS (CRM) -->
+        <section class="page-section" id="section-clients" aria-label="Клиенты">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Клиенты и сделки</h2>
+              <p class="page-subtitle">Управляйте воронкой продаж. При статусе «Оплачен» приход создаётся автоматически.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="openNewClientBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Новый клиент</span>
+            </button>
+          </div>
+
+          <div class="card toolbar-card">
+            <div class="toolbar-row">
+              <div class="filter-pills" id="clientStatusFilters" role="tablist" aria-label="Фильтр по статусу">
+                <button type="button" class="filter-pill active" data-status="all">Все <span class="pill-count" data-count-status="all">0</span></button>
+                <button type="button" class="filter-pill" data-status="Новый">Новый <span class="pill-count" data-count-status="Новый">0</span></button>
+                <button type="button" class="filter-pill" data-status="В работе">В работе <span class="pill-count" data-count-status="В работе">0</span></button>
+                <button type="button" class="filter-pill" data-status="Оплачен">Оплачен <span class="pill-count" data-count-status="Оплачен">0</span></button>
+                <button type="button" class="filter-pill" data-status="Отказ">Отказ <span class="pill-count" data-count-status="Отказ">0</span></button>
+              </div>
+
+              <div class="input-with-icon toolbar-search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  type="search"
+                  id="clientSearchInput"
+                  class="input"
+                  placeholder="Поиск по имени или компании..."
+                  aria-label="Поиск по имени или компании"
+                />
+              </div>
+            </div>
+          </div>
+
+          <article class="card table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Компания / Клиент</th>
+                    <th>Контактное лицо</th>
+                    <th>Статус</th>
+                    <th class="text-right">Сумма сделки</th>
+                    <th>Ответственный</th>
+                    <th class="text-right">Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION: FINANCE -->
+        <section class="page-section" id="section-finance" aria-label="Финансы">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Финансы и операции</h2>
+              <p class="page-subtitle">Журнал приходов и расходов, фильтрация по категориям и экспорт в Excel (CSV).</p>
+            </div>
+            <div class="page-head-actions">
+              <button type="button" class="btn btn-outline" id="exportCsvBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Экспорт CSV</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="financeAddTxBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Добавить операцию</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Finance summary strip -->
+          <div class="finance-summary-grid">
+            <div class="card mini-stat">
+              <span class="mini-stat-label">Приход (по фильтру)</span>
+              <strong class="mini-stat-val text-green" id="finSummaryIncome">0 сум</strong>
+            </div>
+            <div class="card mini-stat">
+              <span class="mini-stat-label">Расход (по фильтру)</span>
+              <strong class="mini-stat-val text-rose" id="finSummaryExpense">0 сум</strong>
+            </div>
+            <div class="card mini-stat">
+              <span class="mini-stat-label">Итоговый баланс</span>
+              <strong class="mini-stat-val" id="finSummaryBalance">0 сум</strong>
+            </div>
+          </div>
+
+          <!-- Inline quick add + filters -->
+          <article class="card finance-form-card">
+            <div class="card-header">
+              <h3 class="card-title">Быстрое добавление операции</h3>
+            </div>
+            <form id="inlineTxForm" class="inline-tx-form">
+              <div class="form-field">
+                <label for="inlineTxType">Тип</label>
+                <select id="inlineTxType" class="select" required>
+                  <option value="income">Приход</option>
+                  <option value="expense">Расход</option>
+                </select>
+              </div>
+              <div class="form-field form-field--grow">
+                <label for="inlineTxTitle">Назначение</label>
+                <input id="inlineTxTitle" type="text" class="input" placeholder="Например: Оплата по счёту № 112" required />
+              </div>
+              <div class="form-field">
+                <label for="inlineTxCategory">Категория</label>
+                <select id="inlineTxCategory" class="select" required>
+                  <option value="Продажи">Продажи</option>
+                  <option value="Закупка">Закупка</option>
+                  <option value="Зарплаты">Зарплаты</option>
+                  <option value="Реклама">Реклама</option>
+                  <option value="Аренда">Аренда</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="inlineTxAmount">Сумма (сум)</label>
+                <input id="inlineTxAmount" type="number" min="1" step="1000" class="input" placeholder="1 500 000" required />
+              </div>
+              <div class="form-field">
+                <label for="inlineTxDate">Дата</label>
+                <input id="inlineTxDate" type="date" class="input" required />
+              </div>
+              <div class="form-field form-field--btn">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+              </div>
+            </form>
+          </article>
+
+          <div class="card toolbar-card">
+            <div class="toolbar-row">
+              <div class="filter-pills" id="financeTypeFilters">
+                <button type="button" class="filter-pill active" data-type="all">Все операции</button>
+                <button type="button" class="filter-pill" data-type="income">Приход</button>
+                <button type="button" class="filter-pill" data-type="expense">Расход</button>
+              </div>
+
+              <div class="toolbar-controls">
+                <select id="financeCategoryFilter" class="select" aria-label="Фильтр по категории">
+                  <option value="all">Все категории</option>
+                  <option value="Продажи">Продажи</option>
+                  <option value="Закупка">Закупка</option>
+                  <option value="Зарплаты">Зарплаты</option>
+                  <option value="Реклама">Реклама</option>
+                  <option value="Аренда">Аренда</option>
+                </select>
+
+                <div class="input-with-icon toolbar-search">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input type="search" id="financeSearchInput" class="input" placeholder="Поиск по операциям..." aria-label="Поиск по операциям" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <article class="card table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Дата</th>
+                    <th>Операция</th>
+                    <th>Категория</th>
+                    <th>Тип</th>
+                    <th class="text-right">Сумма</th>
+                    <th class="text-right">Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="financeTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION: EMPLOYEES -->
+        <section class="page-section" id="section-employees" aria-label="Сотрудники">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title">Команда и эффективность</h2>
+              <p class="page-subtitle">Выручка менеджеров рассчитывается автоматически по закрытым сделкам со статусом «Оплачен».</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="openNewEmployeeBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Добавить сотрудника</span>
+            </button>
+          </div>
+
+          <div class="employees-grid" id="employeesGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Client Create / Edit -->
+  <div class="modal-overlay hidden" id="clientModal" role="dialog" aria-modal="true" aria-labelledby="clientModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="clientModalTitle">Новый клиент</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="clientModal" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="clientForm" class="modal-form">
+        <input type="hidden" id="clientIdField" />
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="clientCompanyField">Компания / Название *</label>
+            <input type="text" id="clientCompanyField" class="input" placeholder="ООО «Север Студио»" required />
+          </div>
+          <div class="form-field">
+            <label for="clientContactField">Контактное лицо *</label>
+            <input type="text" id="clientContactField" class="input" placeholder="Анна Морозова" required />
+          </div>
+          <div class="form-field">
+            <label for="clientPhoneField">Телефон</label>
+            <input type="tel" id="clientPhoneField" class="input" placeholder="+998 90 123-45-67" />
+          </div>
+          <div class="form-field">
+            <label for="clientEmailField">Email</label>
+            <input type="email" id="clientEmailField" class="input" placeholder="client@company.uz" />
+          </div>
+          <div class="form-field">
+            <label for="clientAmountField">Сумма сделки (сум) *</label>
+            <input type="number" id="clientAmountField" class="input" min="1" step="1000" placeholder="12 500 000" required />
+          </div>
+          <div class="form-field">
+            <label for="clientStatusField">Статус сделки *</label>
+            <select id="clientStatusField" class="select" required>
+              <option value="Новый">Новый</option>
+              <option value="В работе">В работе</option>
+              <option value="Оплачен">Оплачен</option>
+              <option value="Отказ">Отказ</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="clientEmployeeField">Ответственный менеджер *</label>
+          <select id="clientEmployeeField" class="select" required></select>
+        </div>
+        <div class="form-field">
+          <label for="clientNotesField">Комментарий</label>
+          <textarea id="clientNotesField" class="textarea" rows="2" placeholder="Детали сделки или договорённости..."></textarea>
+        </div>
+        <div class="modal-hint" id="clientPaidHint">
+          При выборе статуса «Оплачен» в разделе «Финансы» автоматически создаётся приходная операция.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="clientModal">Отмена</button>
+          <button type="submit" class="btn btn-primary" id="clientSubmitBtn">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm Delete -->
+  <div class="modal-overlay hidden" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="deleteModalTitle">Подтвердите удаление</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="deleteModal" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text" id="deleteModalText">Вы уверены, что хотите удалить эту запись? Это действие нельзя отменить.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="deleteModal">Отмена</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Transaction -->
+  <div class="modal-overlay hidden" id="txModal" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="txModalTitle">Новая операция</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="txModal" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="txModalForm" class="modal-form">
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="txTypeField">Тип операции *</label>
+            <select id="txTypeField" class="select" required>
+              <option value="income">Приход</option>
+              <option value="expense">Расход</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="txCategoryField">Категория *</label>
+            <select id="txCategoryField" class="select" required>
+              <option value="Продажи">Продажи</option>
+              <option value="Закупка">Закупка</option>
+              <option value="Зарплаты">Зарплаты</option>
+              <option value="Реклама">Реклама</option>
+              <option value="Аренда">Аренда</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="txTitleField">Название операции *</label>
+          <input type="text" id="txTitleField" class="input" placeholder="Оплата по счёту № 108" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="txAmountField">Сумма (сум) *</label>
+            <input type="number" id="txAmountField" class="input" min="1" step="1000" placeholder="8 400 000" required />
+          </div>
+          <div class="form-field">
+            <label for="txDateField">Дата *</label>
+            <input type="date" id="txDateField" class="input" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="txClientField">Привязать к клиенту (необязательно)</label>
+          <select id="txClientField" class="select"></select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="txModal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Добавить операцию</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Employee -->
+  <div class="modal-overlay hidden" id="employeeModal" role="dialog" aria-modal="true" aria-labelledby="employeeModalTitle">
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="employeeModalTitle">Новый сотрудник</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="employeeModal" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="employeeForm" class="modal-form">
+        <div class="form-field">
+          <label for="empNameField">Имя и фамилия *</label>
+          <input type="text" id="empNameField" class="input" placeholder="Мария Волкова" required />
+        </div>
+        <div class="form-field">
+          <label for="empRoleField">Должность *</label>
+          <input type="text" id="empRoleField" class="input" placeholder="Старший менеджер" required />
+        </div>
+        <div class="form-field">
+          <label for="empPhoneField">Телефон</label>
+          <input type="tel" id="empPhoneField" class="input" placeholder="+998 90 555-12-34" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="employeeModal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Добавить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/charts.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
